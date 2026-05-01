@@ -1,34 +1,39 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
+    <meta charset="UTF-8">
     <title>Eligibility - Votara</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
 </head>
 <body>
 
-<div class="page">
+<main class="page">
     <h1>Voting Eligibility Checker</h1>
     <p class="subtitle">Check whether you are eligible to vote.</p>
 
-    <form method="POST" class="form-card">
-        <label>Age</label>
-        <input type="number" name="age" min="1" required>
+    <form method="POST" class="form-card" aria-label="Voting eligibility form">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
 
-        <label>Are you a citizen?</label>
-        <select name="citizen">
+        <label for="age">Age</label>
+        <input id="age" type="number" name="age" min="1" aria-label="Enter your age" required>
+
+        <label for="citizen">Are you a citizen?</label>
+        <select id="citizen" name="citizen" aria-label="Select citizenship status">
             <option value="yes">Yes</option>
             <option value="no">No</option>
         </select>
 
-        <button class="btn">Check Eligibility</button>
+        <button type="submit" class="btn" aria-label="Check eligibility button">Check Eligibility</button>
 
         {% if result %}
-            <h3 class="{{ status }}">{{ result }}</h3>
+            <h3 class="{{ status }}" aria-live="polite">{{ result }}</h3>
         {% endif %}
     </form>
 
-    <a href="/dashboard" class="btn secondary">Back Dashboard</a>
-</div>
+    <a href="/dashboard" class="btn secondary" aria-label="Back to dashboard">Back Dashboard</a>
+</main>
 
 </body>
 </html>
+

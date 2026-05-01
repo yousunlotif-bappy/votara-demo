@@ -1,24 +1,28 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
+    <meta charset="UTF-8">
     <title>Firebase Feedback - Votara</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
 </head>
 <body>
 
-<div class="page">
+<main class="page">
     <h1>Firebase Feedback System</h1>
     <p class="subtitle">Submit feedback. It will be stored in Firebase Firestore.</p>
 
-    <form method="POST" class="form-card">
-        <label>Name</label>
-        <input type="text" name="name" placeholder="Bappy" required>
+    <form method="POST" class="form-card" aria-label="Firebase feedback form">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
 
-        <label>Email</label>
-        <input type="email" name="email" placeholder="bappy@example.com" required>
+        <label for="name">Name</label>
+        <input id="name" type="text" name="name" aria-label="Enter your name" placeholder="Bappy" required>
 
-        <label>Rating</label>
-        <select name="rating">
+        <label for="email">Email</label>
+        <input id="email" type="email" name="email" aria-label="Enter your email address" placeholder="bappy@example.com" required>
+
+        <label for="rating">Rating</label>
+        <select id="rating" name="rating" aria-label="Select feedback rating">
             <option value="5">5 - Excellent</option>
             <option value="4">4 - Good</option>
             <option value="3">3 - Average</option>
@@ -26,22 +30,21 @@
             <option value="1">1 - Very Poor</option>
         </select>
 
-        <label>Feedback</label>
-        <textarea name="feedback" rows="5" placeholder="Write your feedback..." required></textarea>
+        <label for="feedback">Feedback</label>
+        <textarea id="feedback" name="feedback" rows="5" aria-label="Write your feedback" placeholder="Write your feedback..." required></textarea>
 
-        <button class="btn">Submit Feedback</button>
+        <button type="submit" class="btn" aria-label="Submit feedback button">Submit Feedback</button>
 
         {% if message %}
-            <div class="answer">
+            <div class="answer" aria-live="polite">
                 <p>{{ message }}</p>
             </div>
         {% endif %}
     </form>
 
-    <a href="/dashboard" class="btn secondary">Back Dashboard</a>
-</div>
+    <a href="/dashboard" class="btn secondary" aria-label="Back to dashboard">Back Dashboard</a>
+</main>
 
 </body>
 </html>
-
 

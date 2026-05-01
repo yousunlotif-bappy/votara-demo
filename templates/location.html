@@ -1,32 +1,36 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
+    <meta charset="UTF-8">
     <title>Polling Location - Votara</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
 </head>
 <body>
 
-<div class="page">
+<main class="page">
     <h1>Google Maps Polling Location Helper</h1>
     <p class="subtitle">Search nearby polling stations using Google Maps.</p>
 
-    <form method="POST" class="form-card">
-        <label>Enter your city or area</label>
-        <input type="text" name="area" placeholder="Example: Dhaka" required>
+    <form method="POST" class="form-card" aria-label="Polling location search form">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
 
-        <button class="btn">Search Location</button>
+        <label for="area">Enter your city or area</label>
+        <input id="area" type="text" name="area" aria-label="Enter city or area" placeholder="Example: Dhaka" required>
+
+        <button type="submit" class="btn" aria-label="Search polling location button">Search Location</button>
 
         {% if map_link %}
-            <div class="answer">
+            <div class="answer" aria-live="polite">
                 <h3>Search Result for {{ area }}</h3>
                 <p>Open Google Maps to view possible polling locations.</p>
-                <a href="{{ map_link }}" target="_blank" class="btn">Open Google Maps</a>
+                <a href="{{ map_link }}" target="_blank" rel="noopener noreferrer" class="btn" aria-label="Open Google Maps search result">Open Google Maps</a>
             </div>
         {% endif %}
     </form>
 
-    <a href="/dashboard" class="btn secondary">Back Dashboard</a>
-</div>
+    <a href="/dashboard" class="btn secondary" aria-label="Back to dashboard">Back Dashboard</a>
+</main>
 
 </body>
 </html>

@@ -1,49 +1,53 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
+    <meta charset="UTF-8">
     <title>Readiness Score - Votara</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
 </head>
 <body>
 
-<div class="page">
+<main class="page">
     <h1>Voting Readiness Score</h1>
     <p class="subtitle">Find out how prepared you are for voting.</p>
 
-    <form method="POST" class="form-card">
-        <label>Age</label>
-        <input type="number" name="age" min="1" required>
+    <form method="POST" class="form-card" aria-label="Voting readiness score form">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
 
-        <label>Are you a citizen?</label>
-        <select name="citizen">
+        <label for="age">Age</label>
+        <input id="age" type="number" name="age" min="1" aria-label="Enter your age" required>
+
+        <label for="citizen">Are you a citizen?</label>
+        <select id="citizen" name="citizen" aria-label="Select citizenship status">
             <option value="yes">Yes</option>
             <option value="no">No</option>
         </select>
 
-        <label>Are you registered?</label>
-        <select name="registered">
+        <label for="registered">Are you registered?</label>
+        <select id="registered" name="registered" aria-label="Select registration status">
             <option value="yes">Yes</option>
             <option value="no">No</option>
         </select>
 
-        <label>Do you know your polling location?</label>
-        <select name="location">
+        <label for="location">Do you know your polling location?</label>
+        <select id="location" name="location" aria-label="Select polling location knowledge">
             <option value="yes">Yes</option>
             <option value="no">No</option>
         </select>
 
-        <button class="btn">Calculate Score</button>
+        <button type="submit" class="btn" aria-label="Calculate readiness score button">Calculate Score</button>
 
         {% if score is not none %}
-            <div class="answer">
+            <div class="answer" aria-live="polite">
                 <h2>Your Score: {{ score }}/100</h2>
                 <p>{{ advice }}</p>
             </div>
         {% endif %}
     </form>
 
-    <a href="/dashboard" class="btn secondary">Back Dashboard</a>
-</div>
+    <a href="/dashboard" class="btn secondary" aria-label="Back to dashboard">Back Dashboard</a>
+</main>
 
 </body>
 </html>

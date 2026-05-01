@@ -1,27 +1,31 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
+    <meta charset="UTF-8">
     <title>Voting Guide - Votara</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
 </head>
 <body>
 
-<div class="page">
+<main class="page">
     <h1>Step-by-Step Voting Guide</h1>
     <p class="subtitle">Follow each step to complete your voting process.</p>
 
-    <div class="form-card center-text">
+    <section class="form-card center-text" aria-label="Voting guide section">
         <h3>Step {{ step_no }} of {{ total }}</h3>
-        <h2>{{ step }}</h2>
+        <h2 aria-live="polite">{{ step }}</h2>
 
-        <form method="POST">
-            <button class="btn" name="action" value="next">Next Step</button>
-            <button class="btn secondary" name="action" value="reset">Reset</button>
+        <form method="POST" aria-label="Voting guide control form">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+            <button type="submit" class="btn" name="action" value="next" aria-label="Go to next voting guide step">Next Step</button>
+            <button type="submit" class="btn secondary" name="action" value="reset" aria-label="Reset voting guide">Reset</button>
         </form>
-    </div>
+    </section>
 
-    <a href="/dashboard" class="btn secondary">Back Dashboard</a>
-</div>
+    <a href="/dashboard" class="btn secondary" aria-label="Back to dashboard">Back Dashboard</a>
+</main>
 
 </body>
 </html>

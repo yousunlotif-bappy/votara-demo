@@ -8,9 +8,17 @@ Bappy
 ## Problem Statement
 Create an assistant that helps users understand the election process, timelines, and steps in an interactive and easy-to-follow way.
 
+## Live Demo
+https://votara-demo.onrender.com/
+
+## GitHub Repository
+https://github.com/yousunlotif-bappy/votara-demo
+
 ## Features
 - User registration and login
-- Password hashing for security
+- Password hashing
+- Secure session configuration
+- CSRF protection
 - SQLite database
 - Protected dashboard
 - Voting eligibility checker
@@ -20,34 +28,26 @@ Create an assistant that helps users understand the election process, timelines,
 - Mini election assistant
 - Google Maps polling location helper
 - Firebase Firestore feedback system
-- Responsive UI
+- Responsive and accessible UI
+- Automated testing with pytest
 
 ## Technologies Used
 - Python
 - Flask
+- Flask-WTF
 - SQLite
 - Firebase Firestore
 - Google Maps
 - HTML
 - CSS
 - JavaScript
+- Pytest
+- Render Deployment
 
-## How to Run
+## Setup Instructions
 
-Install requirements:
-
-```bash
-
-## Testing
-
-This project includes automated tests using pytest.
-
-Run tests:
+### 1. Create virtual environment
 
 ```bash
-pytest
-
-
-
-pip install -r requirements.txt
+python -m venv venv
 

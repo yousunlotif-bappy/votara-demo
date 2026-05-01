@@ -1,31 +1,35 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
+    <meta charset="UTF-8">
     <title>Mini Assistant - Votara</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
 </head>
 <body>
 
-<div class="page">
+<main class="page">
     <h1>Mini Election Assistant</h1>
     <p class="subtitle">Ask about registration, eligibility, voting steps, timeline, location, or results.</p>
 
-    <form method="POST" class="form-card">
-        <label>Your Question</label>
-        <input type="text" name="message" placeholder="Example: How can I register?" required>
+    <form method="POST" class="form-card" aria-label="Election assistant question form">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
 
-        <button class="btn">Ask Assistant</button>
+        <label for="message">Your Question</label>
+        <input id="message" type="text" name="message" aria-label="Ask your election question" placeholder="Example: How can I register?" required>
+
+        <button type="submit" class="btn" aria-label="Ask assistant button">Ask Assistant</button>
 
         {% if response %}
-            <div class="answer">
+            <div class="answer" aria-live="polite">
                 <h3>Assistant Reply</h3>
                 <p>{{ response }}</p>
             </div>
         {% endif %}
     </form>
 
-    <a href="/dashboard" class="btn secondary">Back Dashboard</a>
-</div>
+    <a href="/dashboard" class="btn secondary" aria-label="Back to dashboard">Back Dashboard</a>
+</main>
 
 </body>
 </html>
