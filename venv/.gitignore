@@ -1,8 +1,0 @@
-venv/
-__pycache__/
-.pytest_cache/
-*.pyc
-votara.db
-firebase_key.json
-.env
-.DS_Store
