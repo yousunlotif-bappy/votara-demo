@@ -37,5 +37,17 @@ Create an assistant that helps users understand the election process, timelines,
 Install requirements:
 
 ```bash
+
+## Testing
+
+This project includes automated tests using pytest.
+
+Run tests:
+
+```bash
+pytest
+
+
+
 pip install -r requirements.txt
 

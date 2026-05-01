@@ -9,18 +9,33 @@ from werkzeug.security import generate_password_hash, check_password_hash
 import firebase_admin
 from firebase_admin import credentials, firestore
 
+from database import create_db
+
 
 app = Flask(__name__)
+
+# ---------------- SECURITY CONFIG ----------------
+
 app.secret_key = "votara_secure_secret_key_2026"
 
+app.config["SESSION_COOKIE_HTTPONLY"] = True
+app.config["SESSION_COOKIE_SAMESITE"] = "Lax"
+app.config["SESSION_COOKIE_SECURE"] = False  # True করলে HTTPS production এ ভালো
+app.config["PERMANENT_SESSION_LIFETIME"] = 3600
 
-# ---------------- DATABASE ----------------
+
+# ---------------- AUTO DATABASE CREATE ----------------
+
+create_db()
+
+
+# ---------------- DATABASE CONNECTION ----------------
 
 def get_db():
     return sqlite3.connect("votara.db")
 
 
-# ---------------- FIREBASE ----------------
+# ---------------- FIREBASE CONNECTION ----------------
 
 try:
     cred = credentials.Certificate("firebase_key.json")
@@ -32,7 +47,7 @@ try:
 
 except Exception as error:
     firebase_db = None
-    print("Firebase connection failed:", error)
+    print("Firebase is not configured. Feedback storage is disabled.")
 
 
 # ---------------- LOGIN REQUIRED DECORATOR ----------------
@@ -46,12 +61,14 @@ def login_required(func):
     return wrapper
 
 
-# ---------------- ROUTES ----------------
+# ---------------- HOME ----------------
 
 @app.route("/")
 def home():
     return render_template("index.html")
 
+
+# ---------------- REGISTER ----------------
 
 @app.route("/register", methods=["GET", "POST"])
 def register():
@@ -63,8 +80,10 @@ def register():
 
         if len(username) < 3:
             message = "Username must be at least 3 characters."
+
         elif len(password) < 4:
             message = "Password must be at least 4 characters."
+
         else:
             try:
                 conn = get_db()
@@ -88,6 +107,8 @@ def register():
     return render_template("register.html", message=message)
 
 
+# ---------------- LOGIN ----------------
+
 @app.route("/login", methods=["GET", "POST"])
 def login():
     message = ""
@@ -106,6 +127,7 @@ def login():
 
         if user and check_password_hash(user[2], password):
             session["user"] = username
+            session.permanent = True
             return redirect("/dashboard")
 
         message = "Invalid username or password."
@@ -113,17 +135,23 @@ def login():
     return render_template("login.html", message=message)
 
 
+# ---------------- LOGOUT ----------------
+
 @app.route("/logout")
 def logout():
     session.pop("user", None)
     return redirect("/login")
 
 
+# ---------------- DASHBOARD ----------------
+
 @app.route("/dashboard")
 @login_required
 def dashboard():
     return render_template("dashboard.html")
 
+
+# ---------------- ELIGIBILITY CHECKER ----------------
 
 @app.route("/eligibility", methods=["GET", "POST"])
 @login_required
@@ -150,6 +178,8 @@ def eligibility():
     return render_template("eligibility.html", result=result, status=status)
 
 
+# ---------------- READINESS SCORE ----------------
+
 @app.route("/score", methods=["GET", "POST"])
 @login_required
 def score():
@@ -167,10 +197,13 @@ def score():
 
             if age >= 18:
                 total += 40
+
             if citizen == "yes":
                 total += 30
+
             if registered == "yes":
                 total += 20
+
             if location == "yes":
                 total += 10
 
@@ -188,6 +221,8 @@ def score():
 
     return render_template("score.html", score=score_value, advice=advice)
 
+
+# ---------------- ELECTION TIMELINE ----------------
 
 @app.route("/timeline")
 @login_required
@@ -222,6 +257,8 @@ def timeline():
     return render_template("timeline.html", steps=steps)
 
 
+# ---------------- STEP-BY-STEP GUIDE ----------------
+
 @app.route("/guide", methods=["GET", "POST"])
 @login_required
 def guide():
@@ -243,6 +280,7 @@ def guide():
 
         if action == "next":
             session["guide_step"] = (session["guide_step"] + 1) % len(steps)
+
         elif action == "reset":
             session["guide_step"] = 0
 
@@ -253,6 +291,8 @@ def guide():
         total=len(steps)
     )
 
+
+# ---------------- MINI ASSISTANT ----------------
 
 @app.route("/assistant", methods=["GET", "POST"])
 @login_required
@@ -289,6 +329,8 @@ def assistant():
     return render_template("assistant.html", response=response)
 
 
+# ---------------- GOOGLE MAPS LOCATION HELPER ----------------
+
 @app.route("/location", methods=["GET", "POST"])
 @login_required
 def location():
@@ -304,6 +346,8 @@ def location():
 
     return render_template("location.html", map_link=map_link, area=area)
 
+
+# ---------------- FIREBASE FEEDBACK SYSTEM ----------------
 
 @app.route("/feedback", methods=["GET", "POST"])
 @login_required
@@ -336,6 +380,8 @@ def feedback():
 
     return render_template("feedback.html", message=message)
 
+
+# ---------------- RUN APP ----------------
 
 if __name__ == "__main__":
     app.run(debug=True)

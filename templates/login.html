@@ -1,30 +1,74 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
+    <meta charset="UTF-8">
     <title>Login - Votara</title>
+
+    <!-- CSS -->
     <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
+    <!-- Accessibility -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 </head>
 <body>
 
 <div class="page">
+
     <h1>Login</h1>
-    <p class="subtitle">Access your secure Votara dashboard.</p>
+    <p class="subtitle">Access your secure Votara dashboard</p>
 
-    <form method="POST" class="form-card">
-        <label>Username</label>
-        <input type="text" name="username" required>
+    <!-- Login Form -->
+    <form method="POST" class="form-card" aria-label="Login form">
 
-        <label>Password</label>
-        <input type="password" name="password" required>
+        <!-- Username -->
+        <label for="username">Username</label>
+        <input 
+            type="text" 
+            id="username"
+            name="username" 
+            aria-label="Enter your username"
+            placeholder="Enter your username"
+            required
+        >
 
-        <button class="btn">Login</button>
+        <!-- Password -->
+        <label for="password">Password</label>
+        <input 
+            type="password" 
+            id="password"
+            name="password" 
+            aria-label="Enter your password"
+            placeholder="Enter your password"
+            required
+        >
 
-        <p class="message">{{ message }}</p>
-        <p>No account? <a href="/register">Register</a></p>
+        <!-- Submit Button -->
+        <button 
+            type="submit" 
+            class="btn"
+            aria-label="Login button"
+        >
+            Login
+        </button>
+
+        <!-- Message -->
+        {% if message %}
+            <p class="message" aria-live="polite">{{ message }}</p>
+        {% endif %}
+
+        <!-- Navigation -->
+        <p>
+            Don't have an account? 
+            <a href="/register" aria-label="Go to register page">Register</a>
+        </p>
+
     </form>
 
-    <a href="/" class="btn secondary">Back Home</a>
+    <!-- Back Button -->
+    <a href="/" class="btn secondary" aria-label="Back to home page">Back Home</a>
+
 </div>
 
 </body>
 </html>
+
