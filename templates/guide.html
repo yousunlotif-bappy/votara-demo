@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Voting Guide - Votara</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<div class="page">
+    <h1>Step-by-Step Voting Guide</h1>
+    <p class="subtitle">Follow each step to complete your voting process.</p>
+
+    <div class="form-card center-text">
+        <h3>Step {{ step_no }} of {{ total }}</h3>
+        <h2>{{ step }}</h2>
+
+        <form method="POST">
+            <button class="btn" name="action" value="next">Next Step</button>
+            <button class="btn secondary" name="action" value="reset">Reset</button>
+        </form>
+    </div>
+
+    <a href="/dashboard" class="btn secondary">Back Dashboard</a>
+</div>
+
+</body>
+</html>
+

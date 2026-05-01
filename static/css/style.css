@@ -1,0 +1,245 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: "Segoe UI", Arial, sans-serif;
+    background: linear-gradient(135deg, #f7f5ff, #eef1ff);
+    color: #10123b;
+}
+
+.hero {
+    min-height: 100vh;
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    padding: 60px;
+    gap: 40px;
+}
+
+.hero-text h1 {
+    font-size: 64px;
+    line-height: 1.15;
+}
+
+.hero-text span {
+    color: #6c4cff;
+}
+
+.hero-text p {
+    margin: 20px 0;
+    color: #555;
+    font-size: 18px;
+}
+
+.welcome {
+    font-weight: bold;
+    color: #6c4cff !important;
+}
+
+.phone-card,
+.form-card {
+    background: white;
+    padding: 30px;
+    border-radius: 28px;
+    box-shadow: 0 20px 60px rgba(108, 76, 255, 0.18);
+}
+
+.phone-card {
+    width: 400px;
+}
+
+.score-card {
+    background: #f3f0ff;
+    padding: 22px;
+    border-radius: 22px;
+    margin: 20px 0;
+}
+
+.score-card h2 {
+    font-size: 48px;
+    color: #6c4cff;
+}
+
+.score-card span {
+    font-size: 24px;
+}
+
+.grid,
+.cards {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+}
+
+.grid a,
+.cards a,
+.cards div {
+    background: white;
+    padding: 18px;
+    border-radius: 16px;
+    text-decoration: none;
+    color: #10123b;
+    box-shadow: 0 8px 22px rgba(0, 0, 0, 0.08);
+    transition: 0.2s;
+}
+
+.grid a:hover,
+.cards a:hover,
+.cards div:hover {
+    transform: translateY(-4px);
+    color: #6c4cff;
+}
+
+.cards h3 {
+    color: #6c4cff;
+    margin-bottom: 10px;
+}
+
+.cards p {
+    color: #555;
+    line-height: 1.5;
+}
+
+.btn {
+    display: inline-block;
+    padding: 13px 28px;
+    background: #6c4cff;
+    color: white;
+    border: none;
+    border-radius: 28px;
+    text-decoration: none;
+    cursor: pointer;
+    margin-top: 12px;
+    font-weight: bold;
+    text-align: center;
+}
+
+.btn:hover {
+    background: #5636f0;
+}
+
+.secondary {
+    background: white;
+    color: #6c4cff;
+    border: 1px solid #6c4cff;
+}
+
+.secondary:hover {
+    background: #f3f0ff;
+}
+
+.page {
+    min-height: 100vh;
+    padding: 60px;
+    text-align: center;
+}
+
+.page h1 {
+    font-size: 44px;
+    margin-bottom: 10px;
+}
+
+.subtitle {
+    color: #666;
+    margin-bottom: 35px;
+    font-size: 18px;
+}
+
+.form-card {
+    max-width: 500px;
+    margin: 25px auto;
+    text-align: left;
+}
+
+.center-text {
+    text-align: center;
+}
+
+label {
+    display: block;
+    margin-top: 15px;
+    font-weight: 600;
+}
+
+input,
+select,
+textarea {
+    width: 100%;
+    padding: 12px;
+    margin-top: 7px;
+    border: 1px solid #ccc;
+    border-radius: 12px;
+    outline: none;
+    font-size: 15px;
+    font-family: inherit;
+}
+
+textarea {
+    resize: vertical;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    border-color: #6c4cff;
+}
+
+button {
+    width: 100%;
+}
+
+.answer {
+    background: #f3f0ff;
+    padding: 16px;
+    border-radius: 16px;
+    margin-top: 20px;
+    text-align: center;
+}
+
+.message {
+    text-align: center;
+    margin-top: 15px;
+    font-weight: 600;
+}
+
+.success {
+    color: green;
+    text-align: center;
+    margin-top: 15px;
+}
+
+.danger {
+    color: red;
+    text-align: center;
+    margin-top: 15px;
+}
+
+@media (max-width: 850px) {
+    .hero {
+        flex-direction: column;
+        padding: 30px;
+        text-align: center;
+    }
+
+    .hero-text h1 {
+        font-size: 44px;
+    }
+
+    .phone-card {
+        width: 100%;
+        margin-top: 30px;
+    }
+
+    .grid,
+    .cards {
+        grid-template-columns: 1fr;
+    }
+
+    .page {
+        padding: 30px;
+    }
+}
+

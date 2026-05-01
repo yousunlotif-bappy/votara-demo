@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Register - Votara</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<div class="page">
+    <h1>Create Account</h1>
+    <p class="subtitle">Register to use Votara election assistant.</p>
+
+    <form method="POST" class="form-card">
+        <label>Username</label>
+        <input type="text" name="username" required>
+
+        <label>Password</label>
+        <input type="password" name="password" required>
+
+        <button class="btn">Register</button>
+
+        <p class="message">{{ message }}</p>
+        <p>Already have an account? <a href="/login">Login</a></p>
+    </form>
+
+    <a href="/" class="btn secondary">Back Home</a>
+</div>
+
+</body>
+</html>

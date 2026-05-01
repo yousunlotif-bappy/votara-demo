@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Election Timeline - Votara</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<div class="page">
+    <h1>Election Timeline</h1>
+    <p class="subtitle">Understand the election process step by step.</p>
+
+    <div class="cards">
+        {% for step in steps %}
+            <div>
+                <h3>{{ step.title }}</h3>
+                <p>{{ step.description }}</p>
+            </div>
+        {% endfor %}
+    </div>
+
+    <a href="/dashboard" class="btn secondary">Back Dashboard</a>
+</div>
+
+</body>
+</html>
+

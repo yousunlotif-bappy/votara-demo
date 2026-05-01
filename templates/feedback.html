@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Firebase Feedback - Votara</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<div class="page">
+    <h1>Firebase Feedback System</h1>
+    <p class="subtitle">Submit feedback. It will be stored in Firebase Firestore.</p>
+
+    <form method="POST" class="form-card">
+        <label>Name</label>
+        <input type="text" name="name" placeholder="Bappy" required>
+
+        <label>Email</label>
+        <input type="email" name="email" placeholder="bappy@example.com" required>
+
+        <label>Rating</label>
+        <select name="rating">
+            <option value="5">5 - Excellent</option>
+            <option value="4">4 - Good</option>
+            <option value="3">3 - Average</option>
+            <option value="2">2 - Poor</option>
+            <option value="1">1 - Very Poor</option>
+        </select>
+
+        <label>Feedback</label>
+        <textarea name="feedback" rows="5" placeholder="Write your feedback..." required></textarea>
+
+        <button class="btn">Submit Feedback</button>
+
+        {% if message %}
+            <div class="answer">
+                <p>{{ message }}</p>
+            </div>
+        {% endif %}
+    </form>
+
+    <a href="/dashboard" class="btn secondary">Back Dashboard</a>
+</div>
+
+</body>
+</html>
+
+

@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Polling Location - Votara</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<div class="page">
+    <h1>Google Maps Polling Location Helper</h1>
+    <p class="subtitle">Search nearby polling stations using Google Maps.</p>
+
+    <form method="POST" class="form-card">
+        <label>Enter your city or area</label>
+        <input type="text" name="area" placeholder="Example: Dhaka" required>
+
+        <button class="btn">Search Location</button>
+
+        {% if map_link %}
+            <div class="answer">
+                <h3>Search Result for {{ area }}</h3>
+                <p>Open Google Maps to view possible polling locations.</p>
+                <a href="{{ map_link }}" target="_blank" class="btn">Open Google Maps</a>
+            </div>
+        {% endif %}
+    </form>
+
+    <a href="/dashboard" class="btn secondary">Back Dashboard</a>
+</div>
+
+</body>
+</html>
+

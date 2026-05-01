@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Votara - Election Assistant</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<section class="hero">
+
+    <div class="hero-text">
+        <h1>Your <span>Voice.</span><br>Your <span>Vote.</span><br>Your <span>Power.</span></h1>
+        <p>Everything Bappy needs for a smarter and easier voting experience.</p>
+
+        {% if session.get("user") %}
+            <p class="welcome">Welcome, {{ session.get("user") }} 👋</p>
+            <a href="/dashboard" class="btn">Go to Dashboard</a>
+            <a href="/logout" class="btn secondary">Logout</a>
+        {% else %}
+            <a href="/register" class="btn">Register</a>
+            <a href="/login" class="btn secondary">Login</a>
+        {% endif %}
+    </div>
+
+    <div class="phone-card">
+        <h3>Hi, Bappy 👋</h3>
+        <p>Let’s make your voice count.</p>
+
+        <div class="score-card">
+            <h4>Project Quality Target</h4>
+            <h2>90<span>+</span></h2>
+            <p>Strong election assistant system</p>
+        </div>
+
+        <div class="grid">
+            <a href="/eligibility">Eligibility</a>
+            <a href="/score">Readiness</a>
+            <a href="/timeline">Timeline</a>
+            <a href="/guide">Voting Guide</a>
+            <a href="/assistant">Assistant</a>
+            <a href="/location">Google Maps</a>
+            <a href="/feedback">Firebase</a>
+            <a href="/dashboard">Dashboard</a>
+        </div>
+    </div>
+
+</section>
+
+<script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>

@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Eligibility - Votara</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<div class="page">
+    <h1>Voting Eligibility Checker</h1>
+    <p class="subtitle">Check whether you are eligible to vote.</p>
+
+    <form method="POST" class="form-card">
+        <label>Age</label>
+        <input type="number" name="age" min="1" required>
+
+        <label>Are you a citizen?</label>
+        <select name="citizen">
+            <option value="yes">Yes</option>
+            <option value="no">No</option>
+        </select>
+
+        <button class="btn">Check Eligibility</button>
+
+        {% if result %}
+            <h3 class="{{ status }}">{{ result }}</h3>
+        {% endif %}
+    </form>
+
+    <a href="/dashboard" class="btn secondary">Back Dashboard</a>
+</div>
+
+</body>
+</html>
